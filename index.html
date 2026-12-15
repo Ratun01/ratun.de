@@ -9,7 +9,7 @@
   <link rel="icon" href="bilder/icon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="bilder/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
   <div class="hintergrund" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -52,7 +52,12 @@
       <h2 id="produkte-titel"><span class="h-icon" aria-hidden="true">🎮</span>Damit zocke &amp; filme ich</h2>
       <p class="unterzeile">Mein Setup – das nutze ich wirklich jeden Tag.</p>
       <div class="filter" id="filter" role="tablist" aria-label="Kategorien"></div>
-      <div class="produkte" id="produkte"></div>
+      <div class="karussell">
+        <button type="button" class="karussell-pfeil links" id="produkte-zurueck" aria-label="Zurück blättern">‹</button>
+        <div class="produkte" id="produkte"></div>
+        <button type="button" class="karussell-pfeil rechts" id="produkte-weiter" aria-label="Weiter blättern">›</button>
+      </div>
+      <p class="wisch-hinweis" aria-hidden="true">← wischen für mehr →</p>
       <p class="hinweis">* Affiliate-Links (Anzeige): Kaufst du darüber, bekomme ich eine kleine Provision, für dich ändert sich am Preis nichts. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
     </section>
 
@@ -76,7 +81,7 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="einstellungen.js?v=17"></script>
-  <script src="app.js?v=17"></script>
+  <script src="einstellungen.js?v=18"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

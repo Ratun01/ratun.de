@@ -233,7 +233,23 @@
         a.appendChild(el("span", "produkt-ansehen", "Ansehen →"));
         $("produkte").appendChild(a);
       });
+      $("produkte").scrollLeft = 0; pfeile();
     }
+    // Karussell: Pfeile am PC, Ausblendung am rechten Rand nur solange es weitergeht
+    function pfeile() {
+      var p = $("produkte"), ende = p.scrollLeft + p.clientWidth >= p.scrollWidth - 4;
+      $("produkte-zurueck").disabled = p.scrollLeft <= 4;
+      $("produkte-weiter").disabled = ende;
+      p.classList.toggle("am-ende", ende);
+    }
+    function blaettern(r) {
+      var p = $("produkte"), karte = p.querySelector(".produkt");
+      p.scrollBy({ left: r * (karte ? karte.offsetWidth + 10 : 200) * 2, behavior: "smooth" });
+    }
+    $("produkte").addEventListener("scroll", pfeile, { passive: true });
+    window.addEventListener("resize", pfeile);
+    $("produkte-zurueck").addEventListener("click", function () { blaettern(-1); });
+    $("produkte-weiter").addEventListener("click", function () { blaettern(1); });
     if (kats.length > 1) {
       ["Alle"].concat(kats).forEach(function (k, i) {
         var b = el("button", "", k); b.type = "button"; b.setAttribute("role", "tab");

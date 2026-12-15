@@ -241,8 +241,41 @@ h2::after {
   white-space: nowrap;
 }
 
-/* Produkte */
-.produkte { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+/* Produkte: eine Reihe zum seitlichen Wischen (Karussell) */
+.karussell { position: relative; margin: 0 -6px; }
+.produkte {
+  display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding: 0 6px; padding: 6px 6px 10px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  /* rechter Rand blendet aus: zeigt, dass es weitergeht */
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+          mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+}
+.produkte.am-ende { -webkit-mask-image: none; mask-image: none; }
+.produkte::-webkit-scrollbar { display: none; }
+.produkte > .produkt { flex: 0 0 42%; scroll-snap-align: start; }
+@media (min-width: 560px) { .produkte > .produkt { flex-basis: 30%; } }
+.karussell-pfeil {
+  display: none; position: absolute; top: 38%; z-index: 2; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(255, 138, 61, .6); background: rgba(16, 19, 26, .85); color: #fff;
+  font-size: 1.6rem; line-height: 1; cursor: pointer; box-shadow: 0 4px 16px rgba(255, 77, 46, .35);
+  transition: opacity .2s, transform .2s;
+}
+.karussell-pfeil:hover { transform: scale(1.08); background: var(--akzent2); }
+.karussell-pfeil:disabled { opacity: 0; pointer-events: none; }
+.karussell-pfeil.links { left: 0; } .karussell-pfeil.rechts { right: 0; }
+/* PC: Pfeile in eigener Spalte links/rechts neben den Kacheln, nicht darüber */
+@media (hover: hover) and (pointer: fine) {
+  .karussell { margin: 0; padding: 0 46px; }
+  .karussell-pfeil { display: block; }
+  .karussell-pfeil:disabled { opacity: .25; pointer-events: none; }
+  .wisch-hinweis { display: none; }
+}
+.wisch-hinweis {
+  text-align: center; font-size: .75rem; color: var(--akzent2); margin: 2px 0 6px; letter-spacing: .02em;
+  animation: wisch-wackeln 2.4s ease-in-out infinite;
+}
+@keyframes wisch-wackeln { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
 .produkt {
   position: relative; display: flex; flex-direction: column; text-decoration: none;
   background: linear-gradient(180deg, #1c212c, #161a22); border: 1px solid var(--rand); border-radius: 14px; overflow: hidden;
@@ -269,7 +302,6 @@ h2::after {
   position: absolute; top: 6px; right: 6px; font-style: normal; font-size: .65rem;
   background: rgba(0, 0, 0, .65); color: #fff; padding: 2px 6px; border-radius: 6px;
 }
-@media (min-width: 560px) { .produkte { grid-template-columns: repeat(3, 1fr); } }
 
 /* Freie Blöcke */
 .frei p { margin: 0 0 8px; color: var(--leise); }
