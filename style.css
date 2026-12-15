@@ -271,6 +271,12 @@ h2::after {
   .karussell-pfeil:disabled { opacity: .25; pointer-events: none; }
   .wisch-hinweis { display: none; }
 }
+/* Breiter PC-Bildschirm: Pfeile ganz außerhalb des Kastens, Kacheln in voller Breite */
+@media (hover: hover) and (pointer: fine) and (min-width: 800px) {
+  .karussell { margin: 0 -6px; padding: 0; }
+  .karussell-pfeil { width: 44px; height: 44px; }
+  .karussell-pfeil.links { left: -70px; } .karussell-pfeil.rechts { right: -70px; }
+}
 .wisch-hinweis {
   text-align: center; font-size: .75rem; color: var(--akzent2); margin: 2px 0 6px; letter-spacing: .02em;
   animation: wisch-wackeln 2.4s ease-in-out infinite;
