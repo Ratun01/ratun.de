@@ -1,0 +1,62 @@
+# Veröffentlicht ratun.de und hält "Neuestes Video" aktuell.
+# - stündlich: neuestes Video je Kanal (ohne Shorts) holen, Vorschaubild + Titel auf der Seite ablegen
+# - bei jeder Änderung im Repository und auf Knopfdruck (Actions → "Seite veröffentlichen" → Run workflow)
+name: Seite veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: seite
+  cancel-in-progress: false
+
+jobs:
+  veroeffentlichen:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Neuestes Video holen
+        run: python3 werkzeuge/neuestes_video.py
+
+      - name: Neue Video-Daten speichern
+        id: speichern
+        run: |
+          if [ -n "$(git status --porcelain daten/videos.json bilder/video)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add daten/videos.json bilder/video
+            git commit -m "Neuestes Video aktualisiert"
+            git push
+            echo "neu=ja" >> "$GITHUB_OUTPUT"
+          else
+            echo "neu=nein" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Seite zusammenstellen
+        if: github.event_name != 'schedule' || steps.speichern.outputs.neu == 'ja'
+        run: |
+          mkdir -p _site
+          cp -r index.html impressum.html datenschutz.html app.js einstellungen.js style.css manifest.webmanifest CNAME bilder daten _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'schedule' || steps.speichern.outputs.neu == 'ja'
+        with:
+          path: _site
+
+      - name: Veröffentlichen
+        id: deploy
+        if: github.event_name != 'schedule' || steps.speichern.outputs.neu == 'ja'
+        uses: actions/deploy-pages@v4
