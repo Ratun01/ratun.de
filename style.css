@@ -179,6 +179,22 @@ h2::after {
   background: var(--akzent); font-size: 1.6rem; padding-left: 4px;
 }
 .video-laden small { color: var(--leise); font-size: .75rem; max-width: 260px; }
+/* Vorschaubild des neuesten Videos (liegt auf ratun.de, nicht bei YouTube) */
+.video-laden.mit-bild {
+  position: relative; place-content: end stretch; justify-items: start; text-align: left; padding: 16px;
+  background-size: cover; background-position: center; isolation: isolate;
+}
+.video-laden.mit-bild::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, .85) 100%);
+}
+.video-laden.mit-bild .play {
+  position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 6px rgba(255, 77, 46, .25), 0 8px 24px rgba(0, 0, 0, .5); transition: transform .2s;
+}
+.video-laden.mit-bild:hover .play { transform: translate(-50%, -50%) scale(1.1); }
+.video-titel-text { font-weight: 700; font-size: 1rem; line-height: 1.3; text-shadow: 0 2px 8px rgba(0, 0, 0, .8); }
+.video-laden.mit-bild small { color: rgba(255, 255, 255, .6); font-size: .68rem; max-width: none; }
 
 /* Partner */
 .partner { display: grid; gap: 10px; }

@@ -65,6 +65,32 @@
   // ---------- Neuestes Video (lädt erst nach Klick, wegen Datenschutz) ----------
   var kanaele = (E.kanaele || []).filter(function (k) { return k.kanalId; });
   var aktiv = 0;
+  var videos = {}; // daten/videos.json: neuestes Video je Kanal (ohne Shorts), Vorschaubild liegt auf dieser Seite
+  var IFRAME_ERLAUBT = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+  function zeigeVorschau() {
+    var k = kanaele[aktiv]; if (!k) { return; }
+    var v = videos[k.kanalId.trim()];
+    var knopf = el("button", "video-laden"); knopf.type = "button"; knopf.id = "video-laden";
+    var bild = v && /^[\w-]{11}$/.test(v.id || "") ? bildOk(v.bild) : "";
+    if (bild) {
+      knopf.classList.add("mit-bild");
+      knopf.style.backgroundImage = "url('" + bild + "?v=" + v.id + "')";
+      knopf.setAttribute("aria-label", "Video abspielen: " + (v.titel || ""));
+    }
+    knopf.appendChild(el("span", "play", "▶"));
+    knopf.lastChild.setAttribute("aria-hidden", "true");
+    if (bild && v.titel) { knopf.appendChild(el("span", "video-titel-text", v.titel)); }
+    else { knopf.appendChild(el("span", "", "Video laden")); }
+    knopf.appendChild(el("small", "", "Beim Abspielen wird eine Verbindung zu YouTube hergestellt."));
+    knopf.addEventListener("click", ladeVideo);
+    $("video").innerHTML = ""; $("video").appendChild(knopf);
+  }
+
+  fetch("daten/videos.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (j) { videos = j || {}; if (!$("video").querySelector("iframe")) { zeigeVorschau(); } })
+    .catch(function () {});
   if (!kanaele.length) {
     $("video").innerHTML = '<p class="leer">Hier erscheint automatisch dein neuestes Video, sobald die Kanal-ID in einstellungen.js eingetragen ist.</p>';
   } else {
@@ -76,7 +102,7 @@
         b.addEventListener("click", function () {
           aktiv = i;
           Array.prototype.forEach.call($("video-tabs").children, function (c, j) { c.setAttribute("aria-selected", j === i ? "true" : "false"); });
-          if ($("video").querySelector("iframe")) { ladeVideo(); }
+          if ($("video").querySelector("iframe")) { ladeVideo(); } else { zeigeVorschau(); }
         });
         $("video-tabs").appendChild(b);
       });
@@ -85,9 +111,11 @@
   }
   function ladeVideo() {
     var id = kanaele[aktiv].kanalId.trim();
-    var liste = "UU" + id.slice(2); // Upload-Playlist des Kanals = neuestes Video zuerst
-    $("video").innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(liste) +
-      '" title="Neuestes Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+    var v = videos[id];
+    var src = v && /^[\w-]{11}$/.test(v.id || "")
+      ? "https://www.youtube-nocookie.com/embed/" + v.id + "?autoplay=1&rel=0"
+      : "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent("UU" + id.slice(2)); // Notlösung: Upload-Playlist
+    $("video").innerHTML = '<iframe src="' + src + '" title="Neuestes Video" allow="' + IFRAME_ERLAUBT + '" allowfullscreen></iframe>';
   }
 
   // ---------- Inhalte aus Tabelle ----------
