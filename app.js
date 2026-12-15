@@ -197,8 +197,18 @@
     });
     $("codes-block").hidden = !codes.length;
 
-    // Produkte mit Kategorie-Filter
+    // Produkte mit Kategorie-Filter. Bild (und Name, falls leer) kommen automatisch von Amazon
+    // (daten/amazon.json, stündlich erneuert); das Bild wird direkt von Amazons Server geladen.
     var produkte = daten.filter(function (d) { return d.typ === "produkt"; });
+    produkte.forEach(function (p) {
+      var a = (amazon.produkte || {})[(amazon.asins || {})[p.link]];
+      if (!a) { return; }
+      if (/^https:\/\/(m\.media-amazon\.com|images-[a-z]{2}\.ssl-images-amazon\.com)\/[^\s"'<>]+$/i.test(a.bild || "")) {
+        p.bild = a.bild; p.vonAmazon = true;
+      }
+      if (!p.name && a.titel) { p.name = kurzName(a.titel); }
+    });
+    produkte = produkte.filter(function (p) { return p.name; });
     var kats = [];
     produkte.forEach(function (p) { if (p.kategorie && kats.indexOf(p.kategorie) < 0) { kats.push(p.kategorie); } });
     function filtere(kat) {
@@ -206,7 +216,11 @@
       produkte.filter(function (p) { return !kat || p.kategorie === kat; }).forEach(function (p) {
         var a = linkEl(p.link, "produkt");
         var bild = el("div", "produkt-bild");
-        if (bildOk(p.bild)) { var img = el("img"); img.src = p.bild; img.alt = p.name; img.loading = "lazy"; bild.appendChild(img); }
+        if (bildOk(p.bild)) {
+          var img = el("img"); img.alt = p.name; img.loading = "lazy";
+          if (p.vonAmazon) { img.referrerPolicy = "no-referrer"; }
+          img.src = p.bild; bild.appendChild(img);
+        }
         else { bild.textContent = (p.name || "?").charAt(0); }
         a.appendChild(bild);
         var txt = el("div", "produkt-text");
@@ -261,10 +275,20 @@
     });
   })();
 
+  // Amazon-Titel kürzen: "Gigabyte M28U EU Monitor 28 Zoll, 3840x2160 ..." -> "Gigabyte M28U EU Monitor 28 Zoll"
+  function kurzName(t) {
+    t = String(t).split(/\s[-–|]\s|,\s|\s\(/)[0].trim();
+    return t.length > 48 ? t.slice(0, 46).replace(/\s+\S*$/, "") + " …" : t;
+  }
+
+  var amazon = {};
   var quelle = E.tabelleCsv ? E.tabelleCsv : "daten/inhalte.csv";
+  var amazonLaden = fetch("daten/amazon.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (j) { amazon = j || {}; }, function () {});
   fetch(quelle, { cache: "no-store" })
     .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); })
-    .then(function (t) { zeige(csv(t)); })
+    .then(function (t) { return amazonLaden.then(function () { zeige(csv(t)); }); })
     .catch(function () {
       $("produkte").innerHTML = '<p class="leer">Die Produkte konnten gerade nicht geladen werden.</p>';
     });
