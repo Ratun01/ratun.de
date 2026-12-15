@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ratun – Gaming · Technik · Quad</title>
+  <meta name="description" content="Alle Links von Ratun: neuestes Video, mein Setup, Produkte und Rabattcodes.">
+  <meta name="theme-color" content="#0d0f14">
+  <link rel="icon" href="bilder/icon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="bilder/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css?v=13">
+</head>
+<body>
+  <div class="hintergrund" aria-hidden="true"><span></span><span></span><span></span></div>
+  <main class="seite">
+
+    <header class="kopf">
+      <div class="logo-buehne">
+        <img class="logo" id="profilbild" src="bilder/logo.png" alt="Ratun Logo" width="160" height="160">
+      </div>
+      <h1 id="name">Ratun</h1>
+      <p class="motto" id="motto">Gaming · Technik · Quad</p>
+      <nav class="sozial" id="sozial" aria-label="Soziale Netzwerke"></nav>
+    </header>
+
+    <section id="links" class="block links" hidden></section>
+
+    <section class="block" id="video-block" aria-labelledby="video-titel">
+      <h2 id="video-titel"><span class="h-icon" aria-hidden="true">🎬</span>Neuestes Video</h2>
+      <div class="video-tabs" id="video-tabs" role="tablist"></div>
+      <div class="video" id="video">
+        <button class="video-laden" id="video-laden" type="button">
+          <span class="play" aria-hidden="true">▶</span>
+          <span>Video laden</span>
+          <small>Beim Laden wird eine Verbindung zu YouTube hergestellt.</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="block" id="partner-block" hidden aria-labelledby="partner-titel">
+      <h2 id="partner-titel"><span class="h-icon" aria-hidden="true">🛒</span>Kaufen &amp; mich supporten</h2>
+      <div class="partner" id="partner"></div>
+    </section>
+
+    <section class="block" id="codes-block" hidden aria-labelledby="codes-titel">
+      <h2 id="codes-titel"><span class="h-icon" aria-hidden="true">🏷️</span>Rabattcodes</h2>
+      <div class="codes" id="codes"></div>
+    </section>
+
+    <section class="block" id="produkte-block" aria-labelledby="produkte-titel">
+      <h2 id="produkte-titel"><span class="h-icon" aria-hidden="true">🎮</span>Damit zocke &amp; filme ich</h2>
+      <p class="unterzeile">Mein Setup – das nutze ich wirklich jeden Tag.</p>
+      <div class="filter" id="filter" role="tablist" aria-label="Kategorien"></div>
+      <div class="produkte" id="produkte"></div>
+      <p class="hinweis">* Affiliate-Links (Anzeige): Kaufst du darüber, bekomme ich eine kleine Provision, für dich ändert sich am Preis nichts. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
+    </section>
+
+    <div id="bloecke"></div>
+
+    <section class="block kontakt" id="kontakt-block" hidden aria-labelledby="kontakt-titel">
+      <h2 id="kontakt-titel"><span class="h-icon" aria-hidden="true">🤝</span>Kooperationen</h2>
+      <p>Du bist eine Marke oder Agentur und möchtest mit mir zusammenarbeiten? Schreib mir gern.</p>
+      <a class="knopf" id="kontakt-knopf" href="#">✉️ Kooperationsanfrage senden</a>
+      <div class="kontakt-adresse">
+        <span id="kontakt-mail"></span>
+        <button type="button" id="kontakt-kopieren">Kopieren</button>
+      </div>
+      <p class="kontakt-hinweis">Bitte nur für Kooperations- und Geschäftsanfragen. Allgemeine Fragen und Zuschauer-Nachrichten kann ich hier leider nicht beantworten.</p>
+    </section>
+
+    <footer class="fuss">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="einstellungen.js?v=13"></script>
+  <script src="app.js?v=13"></script>
+</body>
+</html>

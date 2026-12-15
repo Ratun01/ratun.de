@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impressum – Ratun</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="seite block recht">
+    <p><a href="./">← Zurück</a></p>
+    <h1>Impressum</h1>
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <p>Rahman Üstün („Ratun“)<br>c/o Block Services<br>Stuttgarter Str. 106<br>70736 Fellbach<br>Deutschland</p>
+    <h2>Kontakt</h2>
+    <p>E-Mail: <span class="mail-schutz" data-u="kontakt" data-d="ratun.de">kontakt [at] ratun.de</span></p>
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <p>Rahman Üstün, Anschrift wie oben</p>
+    <h2>Hinweis zu Partner-Links</h2>
+    <p>Auf dieser Seite gibt es Partner-Links (mit * oder „Anzeige“ markiert). Kaufst du darüber, erhalte ich eine Provision. Für dich ändert sich am Preis nichts.</p>
+    <p>Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
+  </main>
+  <script>
+    // Mail-Adresse erst im Browser zusammensetzen, damit einfache Spam-Bots sie schwerer finden
+    document.querySelectorAll(".mail-schutz").forEach(function (s) {
+      var m = s.dataset.u + "@" + s.dataset.d, a = document.createElement("a");
+      a.href = "mailto:" + m; a.textContent = m; s.replaceWith(a);
+    });
+  </script>
+</body>
+</html>
