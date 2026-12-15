@@ -9,7 +9,7 @@
   <link rel="icon" href="bilder/icon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="bilder/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <div class="hintergrund" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -28,7 +28,15 @@
 
     <section class="block" id="video-block" aria-labelledby="video-titel">
       <h2 id="video-titel"><span class="h-icon" aria-hidden="true">🎬</span>Neuestes Video</h2>
-      <div class="video-tabs" id="video-tabs" role="tablist"></div>
+      <div class="video-kopf">
+        <div class="video-tabs" id="video-tabs" role="tablist"></div>
+        <div class="video-info" id="video-info" hidden>
+          <div class="video-info-text">
+            <strong id="video-info-titel"></strong>
+            <span id="video-info-meta"></span>
+          </div>
+        </div>
+      </div>
       <div class="video" id="video">
         <button class="video-laden" id="video-laden" type="button">
           <span class="play" aria-hidden="true">▶</span>
@@ -81,7 +89,7 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="einstellungen.js?v=19"></script>
-  <script src="app.js?v=19"></script>
+  <script src="einstellungen.js?v=20"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>

@@ -80,12 +80,31 @@
     }
     knopf.appendChild(el("span", "play", "▶"));
     knopf.lastChild.setAttribute("aria-hidden", "true");
-    if (bild && v.titel) { knopf.appendChild(el("span", "video-titel-text", v.titel)); }
-    else { knopf.appendChild(el("span", "", "Video laden")); }
+    if (!bild) { knopf.appendChild(el("span", "", "Video laden")); }
     knopf.appendChild(el("small", "", "Beim Abspielen wird eine Verbindung zu YouTube hergestellt."));
     knopf.addEventListener("click", ladeVideo);
     $("video").innerHTML = ""; $("video").appendChild(knopf);
+    zeigeInfo();
   }
+
+  // Titelzeile oben (Kanalbild, Videotitel, Kanal · Alter) wie bei YouTube
+  function vorWann(datum) {
+    var t = Date.parse(datum); if (!t) { return ""; }
+    var s = (Date.now() - t) / 1000, rtf = window.Intl && Intl.RelativeTimeFormat ? new Intl.RelativeTimeFormat("de", { numeric: "auto" }) : null;
+    if (!rtf) { return ""; }
+    var stufen = [[31536000, "year"], [2592000, "month"], [604800, "week"], [86400, "day"], [3600, "hour"], [60, "minute"]];
+    for (var i = 0; i < stufen.length; i++) { if (s >= stufen[i][0]) { return rtf.format(-Math.floor(s / stufen[i][0]), stufen[i][1]); } }
+    return "gerade eben";
+  }
+  function zeigeInfo() {
+    var k = kanaele[aktiv], v = k && videos[k.kanalId.trim()];
+    if (!v || !v.titel) { $("video-info").hidden = true; return; }
+    $("video-info-titel").textContent = v.titel;
+    $("video-info-meta").textContent = [E.name || "Ratun", vorWann(v.datum)].filter(Boolean).join(" · ");
+    $("video-info").title = v.titel;
+    $("video-info").hidden = false;
+  }
+  $("video-info").addEventListener("click", function () { if (!$("video").querySelector("iframe")) { ladeVideo(); } });
 
   fetch("daten/videos.json", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : {}; })
@@ -116,6 +135,7 @@
       ? "https://www.youtube-nocookie.com/embed/" + v.id + "?autoplay=1&rel=0"
       : "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent("UU" + id.slice(2)); // Notlösung: Upload-Playlist
     $("video").innerHTML = '<iframe src="' + src + '" title="Neuestes Video" allow="' + IFRAME_ERLAUBT + '" allowfullscreen></iframe>';
+    zeigeInfo();
   }
 
   // ---------- Inhalte aus Tabelle ----------
