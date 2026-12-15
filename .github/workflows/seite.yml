@@ -1,5 +1,6 @@
 # Veröffentlicht ratun.de und hält "Neuestes Video" aktuell.
 # - stündlich: neuestes Video je Kanal (ohne Shorts) holen, Vorschaubild + Titel auf der Seite ablegen
+# - stündlich: Produktname + Bild-Link von Amazon (Creators API) erneuern -> daten/amazon.json
 # - bei jeder Änderung im Repository und auf Knopfdruck (Actions → "Seite veröffentlichen" → Run workflow)
 name: Seite veröffentlichen
 
@@ -31,14 +32,20 @@ jobs:
       - name: Neuestes Video holen
         run: python3 werkzeuge/neuestes_video.py
 
-      - name: Neue Video-Daten speichern
+      - name: Amazon-Produkte holen (Name + Bild)
+        env:
+          AMAZON_ID: ${{ secrets.AMAZON_ID }}
+          AMAZON_SECRET: ${{ secrets.AMAZON_SECRET }}
+        run: python3 werkzeuge/amazon_produkte.py
+
+      - name: Neue Daten speichern
         id: speichern
         run: |
-          if [ -n "$(git status --porcelain daten/videos.json bilder/video)" ]; then
+          if [ -n "$(git status --porcelain daten/videos.json bilder/video daten/amazon.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add daten/videos.json bilder/video
-            git commit -m "Neuestes Video aktualisiert"
+            git add daten/videos.json bilder/video daten/amazon.json
+            git commit -m "Video/Produkte automatisch aktualisiert"
             git push
             echo "neu=ja" >> "$GITHUB_OUTPUT"
           else
