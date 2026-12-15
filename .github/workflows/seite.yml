@@ -46,6 +46,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add daten/videos.json bilder/video daten/amazon.json
             git commit -m "Video/Produkte automatisch aktualisiert"
+            git pull --rebase -X theirs origin main  # falls inzwischen etwas Neues hochgeladen wurde
             git push
             echo "neu=ja" >> "$GITHUB_OUTPUT"
           else
