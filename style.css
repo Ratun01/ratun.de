@@ -92,7 +92,7 @@ a { color: inherit; }
 }
 h1 { margin: 12px 0 2px; font-size: 1.75rem; letter-spacing: .02em; }
 .motto { margin: 0; color: var(--leise); }
-.sozial { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 18px; margin-top: 22px; }
+.sozial { --luecke: clamp(4px, 2.4vw, 16px); display: flex; justify-content: center; flex-wrap: nowrap; gap: 0 var(--luecke); margin-top: 22px; }
 .sozial a {
   display: grid; justify-items: center; gap: 6px; text-decoration: none;
   animation: sozial-rein .5s cubic-bezier(.2, 1.4, .4, 1) both;
@@ -116,7 +116,11 @@ h1 { margin: 12px 0 2px; font-size: 1.75rem; letter-spacing: .02em; }
 .sozial a:hover svg { transform: scale(1.1); }
 .sozial a:hover .sozial-name { color: var(--text); }
 @keyframes sozial-rein { 0% { opacity: 0; transform: translateY(12px) scale(.8); } 100% { opacity: 1; transform: none; } }
-@media (max-width: 380px) { .sozial-kreis { width: 52px; height: 52px; } .sozial { gap: 12px 12px; } }
+/* alle fünf Icons immer in einer Reihe, auch auf sehr schmalen Displays (z. B. Klapphandy-Außendisplay) */
+.sozial a { flex: none; width: min(72px, calc((100vw - 32px - 4 * var(--luecke)) / 5)); display: flex; flex-direction: column; align-items: center; }
+.sozial-kreis { width: min(60px, 100%); height: auto; aspect-ratio: 1; }
+.sozial svg { width: 44%; height: 44%; }
+.sozial-name { font-size: clamp(.55rem, 2.6vw, .72rem); white-space: nowrap; }
 
 /* Blöcke */
 .block {
