@@ -19,6 +19,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -47,16 +48,24 @@ def asin_fuer_link(link):
     """Direkte Amazon-Links enthalten die ASIN. Kurzlinks (amzn.to) werden genau einmal
     aufgelöst: nur die Weiterleitungsadresse lesen, Amazon selbst wird nicht aufgerufen."""
     asin = asin_aus_url(link)
-    if asin or not re.match(r"^https?://(amzn\.to|amzn\.eu|a\.co)/", link or "", re.I):
+    if asin or not re.match(r"^https?://(amzn\.to|amzn\.eu|a\.co|link\.amazon|amzlinks\.in)/", link or "", re.I):
         return asin
-    try:
-        oeffner = urllib.request.build_opener(KeineWeiterleitung)
-        oeffner.open(urllib.request.Request(link, headers=KOPF, method="HEAD"), timeout=20)
-    except urllib.error.HTTPError as f:
-        if f.code in (301, 302, 303, 307, 308):
-            return asin_aus_url(f.headers.get("Location") or "")
-    except Exception as f:
-        print("Kurzlink nicht auflösbar (%s): %s" % (f, link))
+    url = link
+    oeffner = urllib.request.build_opener(KeineWeiterleitung)
+    for _ in range(4):  # Kurzlinks leiten teils über mehrere Stationen weiter (link.amazon -> amzlinks.in -> amazon.de)
+        try:
+            oeffner.open(urllib.request.Request(url, headers=KOPF), timeout=20)
+            return ""  # keine Weiterleitung
+        except urllib.error.HTTPError as f:
+            if f.code not in (301, 302, 303, 307, 308):
+                return ""
+            url = urllib.parse.urljoin(url, f.headers.get("Location") or "")
+        except Exception as f:
+            print("Kurzlink nicht auflösbar (%s): %s" % (type(f).__name__, link))
+            return ""
+        asin = asin_aus_url(url)
+        if asin:
+            return asin  # Amazon selbst wird nie aufgerufen
     return ""
 
 
