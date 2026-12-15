@@ -208,7 +208,10 @@
       }
       if (!p.name && a.titel) { p.name = kurzName(a.titel); }
     });
-    produkte = produkte.filter(function (p) { return p.name; });
+    produkte.forEach(function (p) {
+      if (/^https:\/\/m\.media-amazon\.com\//i.test(p.bild || "")) { p.vonAmazon = true; }
+      if (!p.name) { p.name = p.beschreibung || "Produkt"; p.beschreibung = ""; } // bis Amazon den Namen liefert
+    });
     var kats = [];
     produkte.forEach(function (p) { if (p.kategorie && kats.indexOf(p.kategorie) < 0) { kats.push(p.kategorie); } });
     function filtere(kat) {
