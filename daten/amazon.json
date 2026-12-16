@@ -14,5 +14,50 @@
     "https://link.amazon/B0gcFId6U": "B0HRJQHR8L",
     "https://link.amazon/B0jc3ytyi": "B0F995J8FR"
   },
-  "produkte": {}
+  "produkte": {
+    "B00OHVT2SO": {
+      "bild": "https://m.media-amazon.com/images/I/41V0iwZGsCL._SL500_.jpg",
+      "titel": "Marshall Mode EQ Black and Brass"
+    },
+    "B01FFFSORA": {
+      "bild": "https://m.media-amazon.com/images/I/21YMepFr1ML._SL500_.jpg",
+      "titel": "Silent Monsters Mauspad XXL 900 x 400 mm großes Mousepad - Groß Schwarz - Vernähter Rand, rutschfest & leise, für Gaming Büro Office Homeoffice - Tastatur - 90 x 40 cm Mouse Pad Mat - alle Maus Arten"
+    },
+    "B07JKNG4NV": {
+      "bild": "https://m.media-amazon.com/images/I/416euQVZ2XL._SL500_.jpg",
+      "titel": "TC Helicon GoXLR Revolutionäre Online-Broadcasting-Plattform mit 4-Kanal-Mixer, Motorisierten Fadern, Soundboard und Voice-Effekten, Unterstützt Windows 7, 8, 10 & 11, Schwarz"
+    },
+    "B07SHT89Y1": {
+      "bild": "https://m.media-amazon.com/images/I/41Gom1XqBAL._SL500_.jpg",
+      "titel": "Panasonic H-X1025E Leica DG Objektiv, Superweitwinkelzoom, 20-50mm (KB), F1.7, Staubschutz, Spritzwasserschutz, Kälteschutz"
+    },
+    "B07W5JKHPG": {
+      "bild": "https://m.media-amazon.com/images/I/31xoHn3aM+L._SL500_.jpg",
+      "titel": "Logitech G Blue Sona Aktives dynamisches XLR-Broadcast-Mikrofon für Streaming und Content-Erstellung, ClearAmp-Vorverstärker, Doppelkapsel-Design, Interne Mikrofonspinne - Schwarz"
+    },
+    "B09C8ZK2FP": {
+      "bild": "https://m.media-amazon.com/images/I/31RJX8KiAtL._SL500_.jpg",
+      "titel": "LG Ultragear GP9, Gaming Bluetooth-Lautsprecher (Voice Chat-Mikrofon, 5 Stunden Akkulaufzeit, Beleuchtung), schwarz"
+    },
+    "B09S5N5M8G": {
+      "bild": "https://m.media-amazon.com/images/I/21u6QbNZLvL._SL500_.jpg",
+      "titel": "DJI RS 3 – 3-Achsen Gimbal-Stabilisator für DSLR- und spiegellose Kameras, 3 kg Zuladung, automatische Achsensperren, 1,8\" Touchscreen, RS-Stabilisierungsalgorithmus der 3. Generation, schwarz"
+    },
+    "B09TFLPFKR": {
+      "bild": "https://m.media-amazon.com/images/I/41kLFKhy57L._SL500_.jpg",
+      "titel": "Panasonic LUMIX DC-GH6 Hybridkamera (25 MP, Dual I.S, OLED-Sucher, Kälte-/Staub-/Spritzwasserschutz) schwarz"
+    },
+    "B0F995J8FR": {
+      "bild": "https://m.media-amazon.com/images/I/41xTYS1pGYL._SL500_.jpg",
+      "titel": "DJI Mic 3 (2 Sender + 1 Empfänger + Ladeschale), Funkmikrofon | Mini-Mikrofon f. iPhone/Kamera/Android, Ultraleicht, Adaptive Gain-Steuerung, Dualband-Anti-Interferenz, 28 Std. Nutz., Vlog"
+    },
+    "B0FKGSKZ1G": {
+      "bild": "https://m.media-amazon.com/images/I/310gdm41UOL._SL500_.jpg",
+      "titel": "DJI Mini 5 Pro Fly More Combo mit DJI RC 2 und 1 Jahr DJI Care, C0 | 4K-Drohne für Anfänger, 1-Zoll CMOS, Hinderniserkennung, ActiveTrack 360°, 225°-Gimbal-Rotation, 20 km Übertragung"
+    },
+    "B0HRJQHR8L": {
+      "bild": "https://m.media-amazon.com/images/I/41nYZn8NvNL._SL500_.jpg",
+      "titel": "GIGABYTE GO27Q32 27” OLED 2K QHD Gaming-Monitor | 2560 x 1440, 320Hz, 0.03ms, 1500 cd/m², FreeSync Premium Pro, G-Sync Kompatibel"
+    }
+  }
 }
