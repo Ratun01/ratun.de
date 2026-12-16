@@ -171,6 +171,9 @@
 
   function zeige(daten) {
     daten = daten.filter(function (d) { return d.sichtbar === "" || d.sichtbar === undefined || ja(d.sichtbar); });
+    // Spalte "Bis" (JJJJ-MM-TT): Eintrag ist bis einschließlich diesem Tag sichtbar, danach automatisch weg
+    var j = new Date(), heute = j.getFullYear() + "-" + ("0" + (j.getMonth() + 1)).slice(-2) + "-" + ("0" + j.getDate()).slice(-2);
+    daten = daten.filter(function (d) { return !/^\d{4}-\d{2}-\d{2}$/.test(d.bis || "") || heute <= d.bis; });
 
     // Links (große Buttons ganz oben)
     var links = daten.filter(function (d) { return d.typ === "link"; });
