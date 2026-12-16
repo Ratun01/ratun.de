@@ -369,4 +369,51 @@ h2::after {
 .recht h1 { text-align: left; }
 .recht .warnung { background: #3a2a10; border: 1px solid #a8741a; padding: 12px; border-radius: 12px; }
 
+/* Großer PC-Bildschirm: breite Kopfleiste (Logo | Name + Motto | Socials),
+   darunter Video groß links, Partner + Kooperationen rechts, Setup über die volle Breite.
+   Handy und Tablet bleiben unverändert. */
+@media (min-width: 1100px) {
+  .seite:not(.recht) {
+    max-width: 1760px; padding: 36px 80px 40px;
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: 22px; align-items: start;
+    grid-template-areas:
+      "kopf kopf"
+      "links links"
+      "video partner"
+      "video codes"
+      "video kontakt"
+      "produkte produkte"
+      "bloecke bloecke"
+      "fuss fuss";
+  }
+  .seite:not(.recht) > [hidden] { display: none; }
+  .seite:not(.recht) > .kopf { grid-area: kopf; }
+  .seite:not(.recht) > #links { grid-area: links; }
+  .seite:not(.recht) > #video-block { grid-area: video; }
+  .seite:not(.recht) > #partner-block { grid-area: partner; }
+  .seite:not(.recht) > #codes-block { grid-area: codes; }
+  .seite:not(.recht) > #kontakt-block { grid-area: kontakt; }
+  .seite:not(.recht) > #produkte-block { grid-area: produkte; }
+  .seite:not(.recht) > #bloecke { grid-area: bloecke; }
+  .seite:not(.recht) > .fuss { grid-area: fuss; }
+
+  /* Kopfleiste */
+  /* ohne Kasten, als Gruppe frei in der Mitte */
+  .seite:not(.recht) > .kopf { margin: 4px 0 34px; text-align: left; }
+  .seite:not(.recht) .kopf-karte {
+    display: flex; justify-content: center; align-items: center; gap: 24px;
+  }
+  .seite:not(.recht) .kopf .logo-buehne { width: 120px; height: 120px; margin: 0; }
+  .seite:not(.recht) .kopf h1 { margin: 0; font-size: 2.4rem; }
+  .seite:not(.recht) .kopf .motto {
+    font-size: 1.05rem; padding-left: 22px; border-left: 2px solid var(--akzent); line-height: 1.6;
+  }
+  .seite:not(.recht) .sozial { margin: 0 0 0 40px; --luecke: 14px; }
+  .seite:not(.recht) .sozial a { width: 62px; }
+
+  .seite:not(.recht) .block { margin-bottom: 22px; padding: 20px 22px; }
+  .seite:not(.recht) .fuss { margin-top: 2px; }
+  .produkte > .produkt { flex-basis: 18%; }
+}
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
