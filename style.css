@@ -234,6 +234,13 @@ h2::after {
 }
 @keyframes rand-drehen { to { transform: translate(-50%, -50%) rotate(360deg); } }
 .partner-kachel:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(255, 77, 46, .45); }
+/* Herstellerfarbe (Spalte "Farbe" in inhalte.csv) */
+.partner-kachel.mit-marke { box-shadow: 0 0 18px color-mix(in srgb, var(--marke) 35%, transparent); }
+.partner-kachel.mit-marke::before {
+  background: conic-gradient(from 0deg, transparent 0 55%, var(--marke) 70%, #ffffff 78%, var(--marke) 86%, transparent 100%);
+}
+.partner-kachel.mit-marke:hover { box-shadow: 0 8px 26px color-mix(in srgb, var(--marke) 55%, transparent); }
+.partner-kachel.mit-marke .partner-pfeil { color: var(--marke); }
 .partner-logo {
   min-width: 64px; height: 64px; padding: 0 12px; border-radius: 12px; display: grid; place-items: center;
   background: #fff; color: #111; font-weight: 800; font-size: 1rem; text-align: center; line-height: 1.1;

@@ -184,6 +184,12 @@
     partner.forEach(function (d) {
       var a = linkEl(d.link, "partner-kachel");
       var logo = el("div", "partner-logo");
+      // Spalte "Farbe": "Hintergrund Schrift [Rand]" als Hex, z. B. "#00AE42 #FFFFFF"
+      var farben = (d.farbe || "").split(/\s+/).filter(function (f) { return /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(f); });
+      if (farben[0]) { logo.style.background = farben[0]; }
+      if (farben[1]) { logo.style.color = farben[1]; }
+      var rand = farben[2] || farben[0];
+      if (rand) { a.style.setProperty("--marke", rand); a.classList.add("mit-marke"); }
       if (bildOk(d.bild)) { var img = el("img"); img.src = d.bild; img.alt = d.name; img.loading = "lazy"; logo.appendChild(img); }
       else { logo.textContent = d.name; }
       a.appendChild(logo);
