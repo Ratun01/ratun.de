@@ -33,5 +33,13 @@ window.RATUN = {
 
   // Link zur veröffentlichten Google-Tabelle als CSV.
   // Leer lassen = es wird die Beispieldatei daten/inhalte.csv benutzt.
-  tabelleCsv: ""
+  tabelleCsv: "",
+
+  // Besucherzähler Umami (ohne Cookies). Website-ID aus Umami: Einstellungen > Websites > Bearbeiten.
+  // Leer lassen = kein Zähler. Gezählt wird nur auf ratun.de, nicht in der lokalen Vorschau.
+  umami: {
+    websiteId: "768655d6-a334-468d-bd4b-3dbacd37cc45",
+    skript: "https://cloud.umami.is/script.js",
+    domain: "ratun.de"
+  }
 };

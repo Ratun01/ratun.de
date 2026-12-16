@@ -25,6 +25,43 @@
     }
   })();
 
+  // ---------- Besucherzähler (Umami, ohne Cookies) ----------
+  // Zählt Seitenaufrufe und jeden Klick auf Kacheln, Links und Knöpfe als Ereignis "Bereich: Name".
+  (function () {
+    var u = E.umami || {};
+    if (!/^[0-9a-f-]{36}$/i.test(u.websiteId || "")) { return; }
+    var s = document.createElement("script");
+    s.defer = true; s.src = u.skript || "https://cloud.umami.is/script.js";
+    s.setAttribute("data-website-id", u.websiteId);
+    if (u.domain) { s.setAttribute("data-domains", u.domain); }
+    document.head.appendChild(s);
+
+    var KURZ = { "video-block": "Video", "partner-block": "Partner", "codes-block": "Rabattcode", "produkte-block": "Setup",
+                 "modelle-block": "3D-Modell", "kontakt-block": "Kooperation", "links": "Link" };
+    function bereich(el) {
+      var b = el.closest("section, header, footer, nav");
+      if (!b) { return "Seite"; }
+      if (b.matches("header, nav")) { return "Social"; }
+      if (b.matches("footer")) { return "Fuß"; }
+      if (KURZ[b.id]) { return KURZ[b.id]; }
+      var h = b.querySelector("h2");
+      return h ? h.textContent.replace(/^[^\wÄÖÜäöü0-9]+/, "").trim() : "Seite";
+    }
+    function name(el) {
+      var t = el.dataset.name || el.getAttribute("aria-label") || "";
+      if (!t) { var s = el.querySelector("strong"); t = s ? s.textContent : el.textContent; }
+      return t.replace(/\s*\*$/, "").replace(/\s+/g, " ").trim();
+    }
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest("a, button");
+      if (!el || !window.umami || typeof window.umami.track !== "function") { return; }
+      if (el.classList.contains("karussell-pfeil")) { return; } // Blättern nicht zählen
+      var ber = bereich(el), n = name(el) || "Unbenannt";
+      var ereignis = (ber + ": " + n).slice(0, 50);
+      window.umami.track(ereignis, { bereich: ber, name: n.slice(0, 100), ziel: (el.href || "").slice(0, 200) });
+    }, true);
+  })();
+
   // ---------- Kopf ----------
   if (E.name) { $("name").textContent = E.name; }
   if (E.motto) { $("motto").textContent = E.motto; }
@@ -186,6 +223,7 @@
     var partner = daten.filter(function (d) { return d.typ === "partner"; });
     partner.forEach(function (d) {
       var a = linkEl(d.link, "partner-kachel");
+      a.dataset.name = d.name; // für die Klick-Zählung
       var logo = el("div", "partner-logo");
       // Spalte "Farbe": "Hintergrund Schrift [Rand]" als Hex, z. B. "#00AE42 #FFFFFF"
       var farben = (d.farbe || "").split(/\s+/).filter(function (f) { return /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(f); });
@@ -292,6 +330,39 @@
     }
     filtere("");
     $("produkte-block").hidden = !produkte.length;
+
+    // 3D-Modelle, die ich gedruckt habe: eigenes Karussell, Bild = Foto vom Druck/Modell
+    var modelle = daten.filter(function (d) { return d.typ === "modell"; });
+    modelle.forEach(function (m) {
+      var a = linkEl(m.link, "produkt modell");
+      var bild = el("div", "produkt-bild");
+      if (bildOk(m.bild)) { var img = el("img"); img.alt = m.name; img.loading = "lazy"; img.referrerPolicy = "no-referrer"; img.src = m.bild; bild.appendChild(img); }
+      else { bild.textContent = (m.name || "?").charAt(0); }
+      a.appendChild(bild);
+      var txt = el("div", "produkt-text");
+      txt.appendChild(el("strong", "", m.name || "3D-Modell"));
+      if (m.beschreibung) { txt.appendChild(el("span", "", m.beschreibung)); }
+      a.appendChild(txt);
+      a.appendChild(el("span", "produkt-ansehen", "Zum Modell →"));
+      $("modelle").appendChild(a);
+    });
+    function modellPfeile() {
+      var p = $("modelle"), ende = p.scrollLeft + p.clientWidth >= p.scrollWidth - 4;
+      $("modelle-zurueck").disabled = p.scrollLeft <= 4;
+      $("modelle-weiter").disabled = ende;
+      p.classList.toggle("am-ende", ende);
+      p.classList.toggle("zentriert", p.scrollWidth <= p.clientWidth + 4);   // wenige Modelle: mittig statt links
+    }
+    function modellBlaettern(r) {
+      var p = $("modelle"), karte = p.querySelector(".produkt");
+      p.scrollBy({ left: r * (karte ? karte.offsetWidth + 10 : 200) * 2, behavior: "smooth" });
+    }
+    $("modelle").addEventListener("scroll", modellPfeile, { passive: true });
+    window.addEventListener("resize", modellPfeile);
+    $("modelle-zurueck").addEventListener("click", function () { modellBlaettern(-1); });
+    $("modelle-weiter").addEventListener("click", function () { modellBlaettern(1); });
+    $("modelle-block").hidden = !modelle.length;
+    modellPfeile();
 
     // Freie Blöcke
     daten.filter(function (d) { return d.typ === "text"; }).forEach(function (d) {

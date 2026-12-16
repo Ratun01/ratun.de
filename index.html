@@ -21,7 +21,7 @@
   <link rel="icon" href="bilder/icon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="bilder/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
   <div class="hintergrund" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -83,6 +83,17 @@
       <p class="hinweis">* Affiliate-Links (Anzeige): Kaufst du darüber, bekomme ich eine kleine Provision, für dich ändert sich am Preis nichts. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
     </section>
 
+    <section class="block" id="modelle-block" hidden aria-labelledby="modelle-titel">
+      <h2 id="modelle-titel"><span class="h-icon" aria-hidden="true">🖨️</span>3D-Modelle, die ich gedruckt habe</h2>
+      <p class="unterzeile">Selbst gedruckt – mit Klick kommst du direkt zur Druckvorlage.</p>
+      <div class="karussell">
+        <button type="button" class="karussell-pfeil links" id="modelle-zurueck" aria-label="Zurück blättern">‹</button>
+        <div class="produkte modelle" id="modelle"></div>
+        <button type="button" class="karussell-pfeil rechts" id="modelle-weiter" aria-label="Weiter blättern">›</button>
+      </div>
+      <p class="wisch-hinweis" aria-hidden="true">← wischen für mehr →</p>
+    </section>
+
     <div id="bloecke"></div>
 
     <section class="block kontakt" id="kontakt-block" hidden aria-labelledby="kontakt-titel">
@@ -103,7 +114,7 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="einstellungen.js?v=26"></script>
-  <script src="app.js?v=26"></script>
+  <script src="einstellungen.js?v=34"></script>
+  <script src="app.js?v=34"></script>
 </body>
 </html>
