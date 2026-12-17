@@ -252,9 +252,9 @@
         var ck = el("span", "partner-code", d.rabattcode);
         ck.setAttribute("role", "button"); ck.tabIndex = 0;
         ck.title = "Code kopieren"; ck.setAttribute("aria-label", "Code " + d.rabattcode + " kopieren");
-        // Spalte "Rabatt" (z. B. "10 %"): steht direkt am Code
-        if (d.rabatt) { ck.insertBefore(el("span", "partner-code-rabatt", "−" + d.rabatt.replace(/^[-−]\s*/, "")), ck.firstChild); }
-        ck.appendChild(el("span", "partner-code-hinweis", d.rabatt ? "Rabattcode · kopieren" : "kopieren"));
+        // Spalte "Rabatt": kurzer Text vor dem Code, z. B. "Sparen mit dem Code"
+        if (d.rabatt) { ck.insertBefore(el("span", "partner-code-rabatt", d.rabatt), ck.firstChild); }
+        ck.appendChild(el("span", "partner-code-hinweis", "kopieren"));
         (function (code) {
           var kopiere = function (e) {
             e.preventDefault(); e.stopPropagation();
