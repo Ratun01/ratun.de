@@ -211,6 +211,8 @@
     // Spalte "Bis" (JJJJ-MM-TT): Eintrag ist bis einschließlich diesem Tag sichtbar, danach automatisch weg
     var j = new Date(), heute = j.getFullYear() + "-" + ("0" + (j.getMonth() + 1)).slice(-2) + "-" + ("0" + j.getDate()).slice(-2);
     daten = daten.filter(function (d) { return !/^\d{4}-\d{2}-\d{2}$/.test(d.bis || "") || heute <= d.bis; });
+    // Spalte "Ab" (JJJJ-MM-TT): Eintrag erscheint erst ab diesem Tag (z. B. Kachel wechselt den Text)
+    daten = daten.filter(function (d) { return !/^\d{4}-\d{2}-\d{2}$/.test(d.ab || "") || heute >= d.ab; });
 
     // Links (große Buttons ganz oben)
     var links = daten.filter(function (d) { return d.typ === "link"; });
@@ -221,16 +223,25 @@
 
     // Partner-Kacheln
     var partner = daten.filter(function (d) { return d.typ === "partner"; });
+    // Typ "partnerprodukt": kleine Produkte IN der Partner-Kachel, Kategorie = Name der Kachel
+    var pprod = daten.filter(function (d) { return d.typ === "partnerprodukt"; });
     partner.forEach(function (d) {
-      var a = linkEl(d.link, "partner-kachel");
+      var eigene = pprod.filter(function (p) { return p.kategorie === d.name && sicher(p.link); });
+      var a = linkEl(d.link, eigene.length ? "partner-kopf" : "partner-kachel");
       a.dataset.name = d.name; // für die Klick-Zählung
+      var huelle = a;
+      if (eigene.length) {
+        // Kachel als Rahmen; oben der Link zum Shop, darunter die Produkte (keine Links in Links)
+        huelle = el("div", "partner-kachel mit-produkten");
+        huelle.appendChild(a);
+      }
       var logo = el("div", "partner-logo");
       // Spalte "Farbe": "Hintergrund Schrift [Rand]" als Hex, z. B. "#00AE42 #FFFFFF"
       var farben = (d.farbe || "").split(/\s+/).filter(function (f) { return /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(f); });
       if (farben[0]) { logo.style.background = farben[0]; }
       if (farben[1]) { logo.style.color = farben[1]; }
       var rand = farben[2] || farben[0];
-      if (rand) { a.style.setProperty("--marke", rand); a.classList.add("mit-marke"); }
+      if (rand) { huelle.style.setProperty("--marke", rand); huelle.classList.add("mit-marke"); }
       if (bildOk(d.bild)) { var img = el("img"); img.src = d.bild; img.alt = d.name; img.loading = "lazy"; logo.appendChild(img); }
       else { logo.textContent = d.name; }
       a.appendChild(logo);
@@ -241,7 +252,9 @@
         var ck = el("span", "partner-code", d.rabattcode);
         ck.setAttribute("role", "button"); ck.tabIndex = 0;
         ck.title = "Code kopieren"; ck.setAttribute("aria-label", "Code " + d.rabattcode + " kopieren");
-        ck.appendChild(el("span", "partner-code-hinweis", "kopieren"));
+        // Spalte "Rabatt" (z. B. "10 %"): steht direkt am Code
+        if (d.rabatt) { ck.insertBefore(el("span", "partner-code-rabatt", "−" + d.rabatt.replace(/^[-−]\s*/, "")), ck.firstChild); }
+        ck.appendChild(el("span", "partner-code-hinweis", d.rabatt ? "Rabattcode · kopieren" : "kopieren"));
         (function (code) {
           var kopiere = function (e) {
             e.preventDefault(); e.stopPropagation();
@@ -256,8 +269,22 @@
       }
       a.appendChild(txt);
       a.appendChild(el("span", "partner-pfeil", "→"));
-      if (ja(d.anzeige)) { a.appendChild(el("em", "anzeige", "Anzeige")); }
-      $("partner").appendChild(a);
+      if (eigene.length) {
+        var reihe = el("div", "partner-produkte");
+        eigene.forEach(function (p) {
+          var pa = linkEl(p.link, "partner-produkt");
+          pa.dataset.name = d.name + ": " + p.name;
+          var pb = el("div", "partner-produkt-bild");
+          if (bildOk(p.bild)) { var pi = el("img"); pi.src = p.bild; pi.alt = p.name; pi.loading = "lazy"; pi.referrerPolicy = "no-referrer"; pb.appendChild(pi); }
+          pa.appendChild(pb);
+          pa.appendChild(el("strong", "", p.beschreibung || p.name));
+          if (p.beschreibung) { pa.appendChild(el("span", "", p.name)); }
+          reihe.appendChild(pa);
+        });
+        huelle.appendChild(reihe);
+      }
+      if (ja(d.anzeige)) { huelle.appendChild(el("em", "anzeige", "Anzeige")); }
+      $("partner").appendChild(huelle);
     });
     $("partner-block").hidden = !partner.length;
 

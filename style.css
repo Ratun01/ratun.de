@@ -258,6 +258,29 @@ h2::after {
 .partner-text .partner-code-hinweis { font: 600 .72rem system-ui, sans-serif; letter-spacing: 0; color: var(--leise); }
 .partner-pfeil { font-size: 1.4rem; color: var(--akzent); }
 .partner-kachel .anzeige { top: 6px; right: 8px; }
+.partner-text .partner-code-rabatt {
+  font: 800 .78rem system-ui, sans-serif; letter-spacing: 0; color: #000; background: var(--marke, var(--akzent2));
+  border-radius: 6px; padding: 1px 6px; margin-left: -2px;
+}
+
+/* Partner-Kachel mit Produkten darin (CSV-Typ "partnerprodukt") */
+.partner-kachel.mit-produkten { flex-direction: column; align-items: stretch; gap: 12px; }
+.partner-kachel.mit-produkten:hover { transform: none; }
+.partner-kopf { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+.partner-kopf:hover .partner-pfeil { transform: translateX(3px); }
+.partner-pfeil { transition: transform .15s; }
+.partner-produkte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.partner-produkt {
+  display: grid; justify-items: center; gap: 2px; text-align: center; text-decoration: none; color: inherit;
+  padding: 6px 4px; border-radius: 10px; background: rgba(255, 255, 255, .04);
+  border: 1px solid color-mix(in srgb, var(--marke, #fff) 25%, transparent);
+  transition: transform .15s, border-color .15s, background .15s;
+}
+.partner-produkt:hover { transform: translateY(-2px); border-color: var(--marke, var(--akzent)); background: rgba(255, 255, 255, .07); }
+.partner-produkt-bild { width: 100%; max-width: 64px; aspect-ratio: 1; border-radius: 8px; background: #fff; display: grid; place-items: center; overflow: hidden; margin-bottom: 4px; }
+.partner-produkt-bild img { width: 88%; height: 88%; object-fit: contain; }
+.partner-produkt strong { font-size: .85rem; }
+.partner-produkt span { color: var(--leise); font-size: .72rem; line-height: 1.2; }
 
 /* Rabattcodes */
 .codes { display: grid; gap: 10px; }
