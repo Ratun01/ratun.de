@@ -236,7 +236,24 @@
       a.appendChild(logo);
       var txt = el("div", "partner-text");
       if (d.beschreibung) { txt.appendChild(el("span", "", d.beschreibung)); }
-      if (d.rabattcode) { txt.appendChild(el("strong", "partner-code", "Code: " + d.rabattcode)); }
+      if (d.rabattcode) {
+        // Code-Knopf in der Kachel: Klick kopiert nur den Code und öffnet NICHT den Link der Kachel
+        var ck = el("span", "partner-code", d.rabattcode);
+        ck.setAttribute("role", "button"); ck.tabIndex = 0;
+        ck.title = "Code kopieren"; ck.setAttribute("aria-label", "Code " + d.rabattcode + " kopieren");
+        ck.appendChild(el("span", "partner-code-hinweis", "kopieren"));
+        (function (code) {
+          var kopiere = function (e) {
+            e.preventDefault(); e.stopPropagation();
+            var fertig = function () { toast("Code " + code + " kopiert"); };
+            if (navigator.clipboard) { navigator.clipboard.writeText(code).then(fertig, fertig); } else { fertig(); }
+          };
+          ck.addEventListener("click", kopiere);
+          ck.addEventListener("mousedown", function (e) { e.preventDefault(); }); // kein Fokus-Sprung per Maus
+          ck.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { kopiere(e); } });
+        })(d.rabattcode);
+        txt.appendChild(ck);
+      }
       a.appendChild(txt);
       a.appendChild(el("span", "partner-pfeil", "→"));
       if (ja(d.anzeige)) { a.appendChild(el("em", "anzeige", "Anzeige")); }
